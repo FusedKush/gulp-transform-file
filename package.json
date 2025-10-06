@@ -1,0 +1,89 @@
+{
+  "name": "gulp-transform-file",
+  "version": "0.0.1",
+  "description": "A Gulp Plugin used to inject, modify, and transform the contents of files.",
+  "main": "./dist/index.js",
+  "files": [
+    "dist/",
+    "config/",
+    "install.js"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./core": "./dist/core/index.js"
+  },
+  "scripts": {
+    "prepare": "gulp --fresh-build",
+    "install": "node install.js",
+    "build": "gulp",
+    "build:with-sourcemaps": "gulp --generate-sourcemaps",
+    "build:full-builds": "gulp --full-builds",
+    "docs": "gulp docs",
+    "docs:public": "gulp docs-public",
+    "docs:private": "gulp docs-private",
+    "docs:html": "gulp docs-html",
+    "docs:md": "gulp docs-md",
+    "docs:public:html": "gulp docs-public-html",
+    "docs:public:md": "gulp docs-public-md",
+    "docs:private:html": "gulp docs-private-html",
+    "docs:private:md": "gulp docs-private-md",
+    "watch": "gulp watch",
+    "watch:with-sourcemaps": "gulp watch --generate-sourcemaps",
+    "watch:with-docs": "gulp watch --watch-docs",
+    "watch:with-public-docs": "gulp watch --watch-docs public",
+    "watch:with-private-docs": "gulp watch --watch-docs private",
+    "watch:full-builds": "gulp watch --full-builds",
+    "test": "node --no-warnings --test-global-setup ./test/util/hooks.ts --test ./test/tests/**/index.ts",
+    "test:core-api": "node --no-warnings --test-name-pattern=\"/Core API/\" --test-global-setup ./test/util/hooks.ts --test ./test/tests/**/index.ts",
+    "test:prepend": "node --no-warnings --test-name-pattern=\"/prepend()/\" --test-global-setup ./test/util/hooks.ts --test ./test/tests/**/index.ts",
+    "test:append": "node --no-warnings --test-name-pattern=\"/append()/\" --test-global-setup ./test/util/hooks.ts --test ./test/tests/**/index.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FusedKush/gulp-transform-file.git"
+  },
+  "type": "module",
+  "keywords": [
+    "Gulp",
+    "Plugin",
+    "Transform",
+    "String",
+    "File",
+    "Append",
+    "Prepend",
+    "Insert",
+    "Before",
+    "After",
+    "Replace",
+    "Regex",
+    "Regular",
+    "Expression"
+  ],
+  "author": "Zach Vaughan <zach@zvaughan.com> (https://zvaughan.com/)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/FusedKush/gulp-transform-file/issues"
+  },
+  "homepage": "https://github.com/FusedKush/gulp-transform-file#readme",
+  "devDependencies": {
+    "@types/gulp": "^4.0.17",
+    "@types/gulp-newer": "^1.4.3",
+    "@types/gulp-rename": "^2.0.6",
+    "@types/gulp-sourcemaps": "^0.0.38",
+    "@types/node": "^24.0.7",
+    "gulp": "^5.0.1",
+    "gulp-newer": "^1.4.0",
+    "gulp-rename": "^2.1.0",
+    "gulp-sourcemaps": "^3.0.0",
+    "gulp-typescript": "^6.0.0-alpha.1",
+    "markdown-it": "^14.1.0",
+    "typedoc": "^0.28.10",
+    "typedoc-github-theme": "^0.3.1",
+    "typedoc-plugin-coverage": "^4.0.1",
+    "typedoc-plugin-dt-links": "^2.0.15",
+    "typedoc-plugin-markdown": "^4.8.1",
+    "typedoc-plugin-mdn-links": "^5.0.8",
+    "typedoc-plugin-missing-exports": "^4.1.0",
+    "typescript": "^5.8.3"
+  }
+}

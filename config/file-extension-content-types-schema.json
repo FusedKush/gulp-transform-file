@@ -1,0 +1,29 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "title": "Plugin File Extension Content Type Mappings",
+    "description": "A mapping of file extensions to string values indicating whether to use a string or Buffer to represent and transform the contents of files using the gulp-transform-file plugin for Gulp.\n\nThese options are used whenever the 'contentType' option is set to 'auto' and the user does not specify any custom 'fileExtensionContentTypes', does not specify a 'contentTypeHandler', or the specified 'contentTypeHandler' does not specify which Content Type to use.\n\nNote that only file extensions with a single, specific corresponding Content Type should be specified. File extensions that don't necessarily correspond to a single Content Type or those with a highly-debatable default should not be included in this map and instead left to the user or default plugin behavior to choose the appropriate Content Type to use.",
+    "markdownDescription": "A mapping of file extensions to `string` values indicating whether to use a `string` or `Buffer` to represent and transform the contents of files using the [`gulp-transform-file`](https://www.npmjs.com/package/gulp-transform-file) plugin for [Gulp](https://gulpjs.com).\n\nThese options are used whenever the `contentType` option is set to `'auto'` and the user does not specify any custom `fileExtensionContentTypes`, does not specify a `contentTypeHandler`, or the specified `contentTypeHandler` does not specify which Content Type to use.\n\nNote that only file extensions with a single, specific corresponding Content Type should be specified. File extensions that don't necessarily correspond to a single Content Type or those with a highly-debatable default should **not** be included in this map and instead left to the user or default plugin behavior to choose the appropriate Content Type to use.",
+    "type": "object",
+        "examples": [
+        {
+            "": "string",
+            ".ts": "string",
+            ".png": "buffer"
+        }
+    ],
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "The schema to verify this document against."
+        }
+    },
+    "patternProperties": {
+        "^(\\.[^\\ .]+)?$": {
+            "title": "File Extension Content Type Mapping",
+            "description": "A mapping of a file extension to the corresponding Content Type to use when transforming files.\n\nKey: The file extension being mapped including the leading '.' character. To specify the Content Type to use for files without a file extension, use an empty string for the key.\n\nValue: Indicates if a string or Buffer should be used to represent and transform the contents of files with this file extension.",
+            "markdownDescription": "A mapping of a file extension to the corresponding Content Type to use when transforming files.\n\n- **Key:** The file extension being mapped *including* the leading `'.'` character.\n\n  To specify the Content Type to use for files without a file extension, use an empty `string` for the key.\n\n- **Value:** Indicates if a `string` or `Buffer` should be used to represent and transform the contents of files with this file extension.",
+            "enum": ["string", "buffer"]
+        }
+    },
+    "additionalProperties": false
+}
